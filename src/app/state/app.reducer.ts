@@ -1,0 +1,40 @@
+import { createReducer, on } from '@ngrx/store';
+import * as AppActions from './app.actions';
+import { StoreDto, ExemptionDto } from '../models';
+
+export interface AppState {
+  stores: StoreDto[];
+  selectedStoreId: number | null;
+  exemptions: ExemptionDto | null;
+  loading: boolean;
+  error?: string | null;
+}
+
+const initialState: AppState = {
+  stores: [],
+  selectedStoreId: null,
+  exemptions: null,
+  loading: false,
+  error: null
+};
+
+export const appReducer = createReducer(
+  initialState,
+  on(AppActions.loadStores, (s) => ({ ...s, loading: true, error: null })),
+  on(AppActions.loadStoresSuccess, (s, { stores }) => ({
+    ...s,
+    stores,
+    loading: false,
+    // auto-select first store if none selected yet
+    selectedStoreId: s.selectedStoreId ?? (stores.length ? stores[0].id : null)
+  })),
+  on(AppActions.loadStoresFailure, (s, { error }) => ({ ...s, loading: false, error })),
+
+  on(AppActions.selectStore, (s, { storeId }) => ({
+    ...s, selectedStoreId: storeId, exemptions: null, loading: true, error: null
+  })),
+
+  on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
+  on(AppActions.loadExemptionsSuccess, (s, { data }) => ({ ...s, exemptions: data, loading: false })),
+  on(AppActions.loadExemptionsFailure, (s, { error }) => ({ ...s, loading: false, error }))
+);

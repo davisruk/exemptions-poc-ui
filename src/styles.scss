@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+$theme: mat.define-theme((
+  color: (
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+    theme-type: light,
+  ),
+  typography: (
+    plain-family: Roboto,
+    brand-family: Roboto,
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+html {
+  @include mat.theme($theme);
+}
+
+/* now override just toolbar tokens */
+.brand-toolbar {
+  @include mat.toolbar-overrides((
+    container-background-color: mat.get-theme-color($theme, primary),
+    container-text-color:       mat.get-theme-color($theme, on-primary),
+  ));
+}
