@@ -1,14 +1,16 @@
 <mat-toolbar class="brand-toolbar">
-    <span>Exemptions PoC</span>
+  <span>Exemptions PoC</span>
 </mat-toolbar>
 
 <mat-sidenav-container class="layout">
-    <mat-sidenav mode="side" opened class="sidenav">
+  <mat-sidenav mode="side" opened class="sidenav">
     <app-store-list></app-store-list>
-    </mat-sidenav>
+  </mat-sidenav>
 
-    <mat-sidenav-content class="content">
-    <mat-progress-bar *ngIf="loading$ | async" mode="indeterminate"></mat-progress-bar>
+  <mat-sidenav-content class="content">
+    @if (loading$ | async) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
     <app-exemptions></app-exemptions>
-    </mat-sidenav-content>
+  </mat-sidenav-content>
 </mat-sidenav-container>
