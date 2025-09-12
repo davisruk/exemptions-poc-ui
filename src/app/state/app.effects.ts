@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import * as AppActions from './app.actions';
-import { ApiService } from '../api.service';
+import { ApiService } from '../service/api.service';
 import { catchError, map, of, switchMap, withLatestFrom, filter } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { selectSelectedStoreId } from './app.selectors';

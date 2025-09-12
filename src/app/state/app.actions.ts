@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { StoreDto, ExemptionDto } from '../models';
+import { StoreDto, ExemptionDto } from './models';
 
 export const loadStores = createAction('[App] Load Stores');
 export const loadStoresSuccess = createAction('[App] Load Stores Success', props<{ stores: StoreDto[] }>());

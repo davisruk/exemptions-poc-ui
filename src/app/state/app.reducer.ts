@@ -1,6 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 import * as AppActions from './app.actions';
-import { StoreDto, ExemptionDto } from '../models';
+import { StoreDto, ExemptionDto } from './models';
 
 export interface AppState {
   stores: StoreDto[];

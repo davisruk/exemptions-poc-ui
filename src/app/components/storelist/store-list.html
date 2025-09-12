@@ -1,0 +1,9 @@
+<mat-nav-list>
+    <h3 mat-subheader>Stores</h3>
+    <a mat-list-item
+        *ngFor="let s of (stores$ | async) ?? []"
+        [class.active]="(selectedId$ | async) === s.id"
+        (click)="choose(s.id)">
+        {{s.name}} <span class="muted">({{s.regionName}})</span>
+    </a>
+</mat-nav-list>
