@@ -1,23 +1,19 @@
 @use '@angular/material' as mat;
+@use 'styles/app-theme' as appTheme;
 
-$theme: mat.define-theme((
-  color: (
-    primary: mat.$azure-palette,
-    tertiary: mat.$blue-palette,
-    theme-type: light,
-  ),
-  typography: (
-    plain-family: Roboto,
-    brand-family: Roboto,
-  ),
-  density: (
-    scale: 0
-  )
-));
+$theme: appTheme.get();
 
 html {
   @include mat.theme($theme);
 }
+
+@include mat.toolbar-theme($theme);
+@include mat.button-theme($theme);
+@include mat.list-theme($theme);
+@include mat.sidenav-theme($theme);
+@include mat.card-theme($theme);
+@include mat.table-theme($theme);
+@include mat.progress-bar-theme($theme);
 
 /* now override just toolbar tokens */
 .brand-toolbar {

@@ -1,2 +1,35 @@
-.muted { margin-left: 8px; opacity: 0.7; font-size: 12px; }
-a.active { background: rgba(0,0,0,0.06); }
+@use '@angular/material' as mat;
+@use '../../../styles/app-theme' as appTheme;
+
+$theme: appTheme.get();
+
+/* Assuming you already defined $theme and emitted tokens (mat.theme) + components */
+.brand-sidenav {
+  @include mat.list-overrides((
+    /* Selected list item */
+    list-item-selected-container-color:  mat.get-theme-color($theme, primary-container),
+ 
+    /* Hover / focus “state layer” for non-selected items */
+    list-item-hover-state-layer-color:   mat.get-theme-color($theme, primary),
+    list-item-hover-state-layer-opacity: 0.10,
+    list-item-focus-state-layer-color:   mat.get-theme-color($theme, primary),
+    list-item-focus-state-layer-opacity: 0.14,
+    list-item-hover-leading-icon-color:  mat.get-theme-color($theme, primary),
+    list-item-hover-trailing-icon-color: mat.get-theme-color($theme, primary)
+  ));
+
+    /* Selected label/icon color (not exposed as a token in v20) */
+    .mdc-list-item--selected .mdc-list-item__primary-text {
+    color: mat.get-theme-color($theme, on-primary-container);
+    }
+    .mdc-list-item--selected .mat-mdc-list-item-icon,
+    .mdc-list-item--selected .mat-icon {
+    color: mat.get-theme-color($theme, on-primary-container);
+    }
+
+    /* Optional: stop the hover state-layer from tinting the selected item */
+    .mdc-list-item--selected .mdc-list-item__ripple::before,
+    .mdc-list-item--selected .mdc-list-item__ripple::after {
+    opacity: 0;
+    }
+}

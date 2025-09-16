@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+
+$app-theme: mat.define-theme((
+  color: (
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+    theme-type: light,
+  ),
+  typography: (
+    plain-family: Roboto,
+    brand-family: Roboto,
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+@function get() {@return $app-theme;}
