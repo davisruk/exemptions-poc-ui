@@ -26,7 +26,6 @@ export class ExemptionsComponent {
   }
 
   onSelect(r:ExemptionEntryDto){
-    console.log(`Exemption Selected: ${r.code}`);
     this.store.dispatch(selectExemption({exemptionId: r.id}));
   }
 

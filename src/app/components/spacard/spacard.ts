@@ -8,8 +8,8 @@ import { MatButtonModule } from '@angular/material/button';
 import {provideNativeDateAdapter} from '@angular/material/core';
 import { Store } from '@ngrx/store';
 import { querySPAEligibility } from '../../state/app.actions';
-import { selectSelectedExemption, selectSelectedExemptionId, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
-import { EligibilityResultDto, SPAQuery } from '../../state/models';
+import { selectSelectedExemption, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
+import { EligibilityResultDto, ExemptionDto, ExemptionEntryDto, SPAQuery } from '../../state/models';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 
@@ -43,24 +43,32 @@ export class SPACard {
   }
 
   onSubmit() {
-    const exemption = this.selectedExemptionSignal();
-    var storeId = this.selectedStoreIdSignal();
-    var d:Date | null = this.dobCtrl.value; // Date | null
+    const snapshot = this.readInputs();
   
-    if (exemption == null || d == null || storeId == null) return;
+    if (!snapshot) return;
 
+    const {exemption, storeId, dob} = snapshot;
     const params : SPAQuery = {
-      storeId: storeId, exemptionCode: exemption.code, dob: d
+      storeId: storeId, exemptionCode: exemption.code, dob: dob
     }
 
     this.store.dispatch(querySPAEligibility({query: params}) )
   }
 
   isDisabled(): boolean {
-  const exemption = this.selectedExemptionSignal();
-    var storeId = this.selectedStoreIdSignal();
-    var d:Date | null = this.dobCtrl.value; // Date | null
-  
-    return (exemption == null || d == null || storeId == null);
+      return this.readInputs() === null;
   }
+
+  // take a snapshot of values required to test if button is disabled
+  // button still receives events as disabledInteractive is set
+  // so need to test in onSubmit and isDisabled
+  private readInputs(): | {exemption: ExemptionEntryDto; storeId: number; dob: Date} | null {
+    const exemption = this.selectedExemptionSignal();
+    var storeId = this.selectedStoreIdSignal();
+    var dob = this.dobCtrl.value; // Date | null
+  
+    if ((exemption == null || dob == null || storeId == null)) return null;
+    return { exemption, storeId, dob };
+
+  } 
 }
