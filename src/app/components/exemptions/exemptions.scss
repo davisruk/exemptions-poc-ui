@@ -1,2 +1,11 @@
 table { width: 100%; margin-top: 12px; }
+
 mat-card-title small { font-weight: normal; opacity: 0.75; }
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  border-color: currentColor;
+}
+
+.demo-row-is-clicked {
+  font-weight: bold;
+}

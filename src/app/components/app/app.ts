@@ -11,6 +11,7 @@ import { selectLoading } from '../../state/app.selectors';
 import { StoreListComponent } from '../storelist/store-list';
 import { Observable } from 'rxjs';
 import { ExemptionsComponent } from '../exemptions/exemptions';
+import { SPACard } from "../spacard/spacard";
 
 @Component({
   selector: 'app-root',
@@ -18,8 +19,9 @@ import { ExemptionsComponent } from '../exemptions/exemptions';
   imports: [
     CommonModule,
     MatToolbarModule, MatSidenavModule, MatIconModule, MatListModule, MatProgressBarModule,
-    StoreListComponent, ExemptionsComponent
-  ],
+    StoreListComponent, ExemptionsComponent,
+    SPACard
+],
   templateUrl: "./app.html",
   styleUrl: "./app.scss"
 })

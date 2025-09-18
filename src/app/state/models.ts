@@ -18,3 +18,17 @@ export interface ExemptionDto {
   regionName: string;
   exemptions: ExemptionEntryDto[];
 }
+
+export interface SPAQuery {
+  storeId: number;
+  exemptionCode: string;
+  dob: Date | string;
+  sex?: string;
+  asOf?: Date | string;
+}
+
+export interface EligibilityResultDto {
+  eligible: boolean;
+  reason: string;
+  spaDate: Date;
+}

@@ -1,0 +1,22 @@
+<mat-card>
+    <input matInput [matDatepicker]="picker" [formControl]="dobCtrl" placeholder="Date of Birth">
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-form-field appearance="outline">
+      <mat-label>Exemption Code</mat-label>
+      <input
+        matInput
+        type="text"
+        [formControl]="textCtrl"
+        placeholder="Enter text"
+        (keydown.enter)="onSubmit()"
+      />
+    </mat-form-field>
+
+    <button mat-raised-button type="button" (click)="onSubmit()">Submit</button></mat-card>
+
+    @if (spaInfo$ | async; as spaInfo){
+        <p>Eligible: {{ spaInfo.eligible === true ? 'true' : (spaInfo.eligible === false ? 'false' : '—') }}</p>
+        <p>Qualifying Rule: {{spaInfo.reason}}</p>
+        <p>SPA Eligible Date: {{spaInfo.spaDate}}</p>
+    }

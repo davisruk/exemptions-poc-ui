@@ -8,3 +8,6 @@ export const selectSelectedStoreId = createSelector(selectApp, s => s.selectedSt
 export const selectLoading = createSelector(selectApp, s => s.loading);
 export const selectError = createSelector(selectApp, s => s.error);
 export const selectExemptions = createSelector(selectApp, s => s.exemptions);
+
+export const selectSPAInfo = createSelector(selectApp, s => s.spaInfo);
+export const selectSPAQuery = createSelector(selectApp, s => s.spaQuery);

@@ -1,6 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 import * as AppActions from './app.actions';
-import { StoreDto, ExemptionDto } from './models';
+import { StoreDto, ExemptionDto, SPAQuery, EligibilityResultDto } from './models';
 
 export interface AppState {
   stores: StoreDto[];
@@ -8,6 +8,8 @@ export interface AppState {
   exemptions: ExemptionDto | null;
   loading: boolean;
   error?: string | null;
+  spaQuery?: SPAQuery | null;
+  spaInfo?: EligibilityResultDto | null; 
 }
 
 const initialState: AppState = {
@@ -15,7 +17,9 @@ const initialState: AppState = {
   selectedStoreId: null,
   exemptions: null,
   loading: false,
-  error: null
+  error: null,
+  spaQuery: null,
+  spaInfo: null
 };
 
 export const appReducer = createReducer(
@@ -36,5 +40,10 @@ export const appReducer = createReducer(
 
   on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
   on(AppActions.loadExemptionsSuccess, (s, { data }) => ({ ...s, exemptions: data, loading: false })),
-  on(AppActions.loadExemptionsFailure, (s, { error }) => ({ ...s, loading: false, error }))
+  on(AppActions.loadExemptionsFailure, (s, { error }) => ({ ...s, loading: false, error })),
+
+  on(AppActions.querySPAEligibility, (s, { query }) => ({ ...s, spaQuery: query, loading: true, error: null })),
+  on(AppActions.querySPAEligibilitySuccess, (s, { data }) => ({ ...s, spaInfo: data, loading: false })),
+  on(AppActions.querySPAEligibilityFailure, (s, { error }) => ({ ...s, loading: false, error })),
+
 );

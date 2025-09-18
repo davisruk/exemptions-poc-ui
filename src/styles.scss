@@ -14,6 +14,8 @@ html {
 @include mat.card-theme($theme);
 @include mat.table-theme($theme);
 @include mat.progress-bar-theme($theme);
+@include mat.datepicker-theme($theme);
+@include mat.form-field-theme($theme);
 
 /* now override just toolbar tokens */
 .brand-toolbar {

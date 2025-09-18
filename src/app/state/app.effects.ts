@@ -52,4 +52,16 @@ export class AppEffects {
       )
     )
   );
+
+  querySPAEligibility$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(AppActions.querySPAEligibility),
+      switchMap(({ query }) =>
+        this.api.getSPADetails(query).pipe(
+          map(data => AppActions.querySPAEligibilitySuccess({data})),
+          catchError(err => of(AppActions.querySPAEligibilityFailure({error: String(err?.message || err)})))
+        )
+      )
+    )
+  );
 }
