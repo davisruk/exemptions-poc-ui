@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import {provideNativeDateAdapter} from '@angular/material/core';
 import { Store } from '@ngrx/store';
 import { querySPAEligibility } from '../../state/app.actions';
-import { selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
+import { selectSelectedExemption, selectSelectedExemptionId, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
 import { EligibilityResultDto, SPAQuery } from '../../state/models';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -34,6 +34,8 @@ export class SPACard {
   textCtrl = new FormControl<string>('', { nonNullable: true });
   private store = inject(Store);
   selectedStoreIdSignal = this.store.selectSignal(selectSelectedStoreId);
+  selectedExemptionSignal = this.store.selectSignal(selectSelectedExemption);
+
   spaInfo$: Observable<EligibilityResultDto | null | undefined>;
 
   constructor() {
@@ -41,15 +43,24 @@ export class SPACard {
   }
 
   onSubmit() {
-    const exemptionCode = this.textCtrl.value.trim();
+    const exemption = this.selectedExemptionSignal();
     var storeId = this.selectedStoreIdSignal();
     var d:Date | null = this.dobCtrl.value; // Date | null
-    if (d == null) d = new Date();
-    if (storeId == null) storeId = 1;
+  
+    if (exemption == null || d == null || storeId == null) return;
+
     const params : SPAQuery = {
-      storeId: storeId, exemptionCode: exemptionCode, dob: d
+      storeId: storeId, exemptionCode: exemption.code, dob: d
     }
 
     this.store.dispatch(querySPAEligibility({query: params}) )
+  }
+
+  isDisabled(): boolean {
+  const exemption = this.selectedExemptionSignal();
+    var storeId = this.selectedStoreIdSignal();
+    var d:Date | null = this.dobCtrl.value; // Date | null
+  
+    return (exemption == null || d == null || storeId == null);
   }
 }

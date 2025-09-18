@@ -5,7 +5,8 @@ import { MatTableModule } from '@angular/material/table';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { ExemptionDto, ExemptionEntryDto } from '../../state/models';
-import { selectExemptions } from '../../state/app.selectors';
+import { selectExemptions, selectSelectedExemptionId } from '../../state/app.selectors';
+import { selectExemption } from '../../state/app.actions';
 
 @Component({
   selector: 'app-exemptions',
@@ -16,19 +17,20 @@ import { selectExemptions } from '../../state/app.selectors';
 })
 export class ExemptionsComponent {
   private store:Store = inject(Store);
+  selectedExemptionSignal = this.store.selectSignal(selectSelectedExemptionId);
   displayedColumns = ['code', 'name'];
   vm$: Observable<ExemptionDto | null>; 
-  selectedId: number | undefined;
+
   constructor() {
     this.vm$ = this.store.select(selectExemptions);
   }
 
   onSelect(r:ExemptionEntryDto){
     console.log(`Exemption Selected: ${r.code}`);
-    this.selectedId = r.id;
+    this.store.dispatch(selectExemption({exemptionId: r.id}));
   }
 
   isSelected(r:ExemptionEntryDto):boolean {
-    return !(r == undefined || r.id != this.selectedId);
+    return !(r == undefined || r.id != this.selectedExemptionSignal());
   }
 }

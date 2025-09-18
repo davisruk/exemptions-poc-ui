@@ -6,6 +6,7 @@ export interface AppState {
   stores: StoreDto[];
   selectedStoreId: number | null;
   exemptions: ExemptionDto | null;
+  selectedExemptionId: number | null,
   loading: boolean;
   error?: string | null;
   spaQuery?: SPAQuery | null;
@@ -16,6 +17,7 @@ const initialState: AppState = {
   stores: [],
   selectedStoreId: null,
   exemptions: null,
+  selectedExemptionId: null,
   loading: false,
   error: null,
   spaQuery: null,
@@ -35,12 +37,15 @@ export const appReducer = createReducer(
   on(AppActions.loadStoresFailure, (s, { error }) => ({ ...s, loading: false, error })),
 
   on(AppActions.selectStore, (s, { storeId }) => ({
-    ...s, selectedStoreId: storeId, exemptions: null, loading: true, error: null
+    ...s, selectedStoreId: storeId, selectedExemptionId: null, exemptions: null, spaInfo: null, loading: true, error: null
   })),
 
   on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
   on(AppActions.loadExemptionsSuccess, (s, { data }) => ({ ...s, exemptions: data, loading: false })),
   on(AppActions.loadExemptionsFailure, (s, { error }) => ({ ...s, loading: false, error })),
+  on(AppActions.selectExemption, (s, { exemptionId }) => ({
+    ...s, selectedExemptionId: exemptionId, loading: false, error: null
+  })),
 
   on(AppActions.querySPAEligibility, (s, { query }) => ({ ...s, spaQuery: query, loading: true, error: null })),
   on(AppActions.querySPAEligibilitySuccess, (s, { data }) => ({ ...s, spaInfo: data, loading: false })),
