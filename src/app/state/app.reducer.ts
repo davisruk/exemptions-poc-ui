@@ -1,6 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 import * as AppActions from './app.actions';
-import { StoreDto, ExemptionDto, SPAQuery, EligibilityResultDto } from './models';
+import { StoreDto, ExemptionDto, SPAQuery, EligibilityResultDto, ExemptionTableDataControl } from './models';
 
 export interface AppState {
   stores: StoreDto[];
@@ -10,9 +10,15 @@ export interface AppState {
   loading: boolean;
   error?: string | null;
   spaQuery?: SPAQuery | null;
-  spaInfo?: EligibilityResultDto | null; 
+  spaInfo?: EligibilityResultDto | null;
+  exemptionTableData: ExemptionTableDataControl;
 }
 
+const emptyExemptionTableData: ExemptionTableDataControl = {
+  searchCriteria: "",
+  pageSizeOptions: [3,5,10,15,20],
+  currentExemptionList: []
+}
 const initialState: AppState = {
   stores: [],
   selectedStoreId: null,
@@ -21,7 +27,8 @@ const initialState: AppState = {
   loading: false,
   error: null,
   spaQuery: null,
-  spaInfo: null
+  spaInfo: null,
+  exemptionTableData: emptyExemptionTableData
 };
 
 export const appReducer = createReducer(
@@ -41,7 +48,11 @@ export const appReducer = createReducer(
   })),
 
   on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
-  on(AppActions.loadExemptionsSuccess, (s, { data }) => ({ ...s, exemptions: data, loading: false })),
+  on(AppActions.loadExemptionsSuccess, (s, { data }) => ({ ...s,
+     exemptions: data,
+     exemptionTableData: { ...s.exemptionTableData, currentExemptionList: data.exemptions },
+     loading: false
+  })),
   on(AppActions.loadExemptionsFailure, (s, { error }) => ({ ...s, loading: false, error })),
   on(AppActions.selectExemption, (s, { exemptionId }) => ({
     ...s, selectedExemptionId: exemptionId, loading: false, error: null

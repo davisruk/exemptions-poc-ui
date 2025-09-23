@@ -16,7 +16,15 @@ export interface ExemptionDto {
   storeName: string;
   regionId: number;
   regionName: string;
+  // full set of exemptions for a store
   exemptions: ExemptionEntryDto[];
+}
+
+export interface ExemptionTableDataControl {
+  searchCriteria: string;
+  pageSizeOptions: number[];
+  // partial set of exemptions based on search criteria
+  currentExemptionList: ExemptionEntryDto[] 
 }
 
 export interface SPAQuery {

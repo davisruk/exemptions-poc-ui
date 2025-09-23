@@ -20,3 +20,5 @@ export const selectSelectedExemption = createSelector(selectApp, s=> {
 export const selectSPAInfo = createSelector(selectApp, s => s.spaInfo);
 export const selectSPAQuery = createSelector(selectApp, s => s.spaQuery);
 
+export const selectCurrentExemptionList = createSelector(selectApp, s=> s.exemptionTableData.currentExemptionList);
+export const selectExemptionTableData = createSelector(selectApp, s=> s.exemptionTableData);
