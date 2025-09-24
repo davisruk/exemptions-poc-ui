@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
 import { Store } from '@ngrx/store';
 import { selectSelectedStoreId, selectStores } from '../../state/app.selectors';
 import { selectStore } from '../../state/app.actions';
-import { StoreDto } from '../../state/models';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-store-list',
@@ -15,11 +13,9 @@ import { Observable } from 'rxjs';
   styleUrl: "./store-list.scss"
 })
 export class StoreListComponent {
-    stores$:Observable<StoreDto[] | null>;
-    selectedId$: Observable<number | null>;
-    constructor(private store: Store) {
-        this.stores$ = this.store.select(selectStores);
-        this.selectedId$ = this.store.select(selectSelectedStoreId);
-    }
+  store = inject(Store);
+  storesSignal = this.store.selectSignal(selectStores);
+  selectedIdSignal = this.store.selectSignal(selectSelectedStoreId);
+
   choose(id: number) { this.store.dispatch(selectStore({ storeId: id })); }
 }

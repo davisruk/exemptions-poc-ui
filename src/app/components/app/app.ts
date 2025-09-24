@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -9,7 +9,6 @@ import { Store } from '@ngrx/store';
 import { loadStores } from '../../state/app.actions';
 import { selectLoading } from '../../state/app.selectors';
 import { StoreListComponent } from '../storelist/store-list';
-import { Observable } from 'rxjs';
 import { ExemptionsComponent } from '../exemptions/exemptions';
 import { SPACard } from "../spacard/spacard";
 
@@ -27,11 +26,8 @@ import { SPACard } from "../spacard/spacard";
 })
 export class App implements OnInit {
   
-  loading$:Observable<boolean>;
-  
-  constructor(private store: Store) {
-    this.loading$ = this.store.select(selectLoading);
-  }
+  store = inject(Store);
+  loadingSignal = this.store.selectSignal(selectLoading)
 
   ngOnInit(): void {
     this.store.dispatch(loadStores());

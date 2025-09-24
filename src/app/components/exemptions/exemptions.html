@@ -1,16 +1,15 @@
 @if (edSignal(); as ed){
     <ng-container>
-        @if (ed){
-            <mat-card>
-                <mat-card-header>
-                    <mat-card-title>
-                    {{ed.storeName}} — <small>{{ed.regionName}}</small>
-                    </mat-card-title>
-                    <mat-card-subtitle>
-                    Store ID: {{ed.storeId}} | Region ID: {{ed.regionId}}
-                    </mat-card-subtitle>
-                </mat-card-header>
-                <mat-card-content>
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>
+                {{ed.storeName}} — <small>{{ed.regionName}}</small>
+                </mat-card-title>
+                <mat-card-subtitle>
+                Store ID: {{ed.storeId}} | Region ID: {{ed.regionId}}
+                </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
                 @if (etdcSignal(); as etdc){
                     <table mat-table [dataSource]="dataSource" class="mat-elevation-z1">
                     <ng-container matColumnDef="code">
@@ -28,12 +27,11 @@
                     </table>
                     <mat-paginator [pageSizeOptions]="etdc.pageSizeOptions" #exemptionPaginator></mat-paginator>
                 }
-                </mat-card-content>
-            </mat-card>
-        } @else {
-            <ng-template #noSelection>
-                <p>Select a store from the left to view exemptions.</p>
-            </ng-template>
-        }
+            </mat-card-content>
+        </mat-card>
     </ng-container>
+} @else {
+    <ng-template #noSelection>
+        <p>Select a store from the left to view exemptions.</p>
+    </ng-template>
 }

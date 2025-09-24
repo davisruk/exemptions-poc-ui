@@ -8,7 +8,7 @@
   </mat-sidenav>
 
   <mat-sidenav-content class="content">
-    @if (loading$ | async) {
+    @if (loadingSignal()) {
       <mat-progress-bar mode="indeterminate"></mat-progress-bar>
     }
 

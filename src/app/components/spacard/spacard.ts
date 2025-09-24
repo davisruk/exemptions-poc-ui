@@ -9,8 +9,7 @@ import {provideNativeDateAdapter} from '@angular/material/core';
 import { Store } from '@ngrx/store';
 import { querySPAEligibility } from '../../state/app.actions';
 import { selectSelectedExemption, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
-import { EligibilityResultDto, ExemptionDto, ExemptionEntryDto, SPAQuery } from '../../state/models';
-import { Observable } from 'rxjs';
+import { ExemptionEntryDto, SPAQuery } from '../../state/models';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -35,12 +34,7 @@ export class SPACard {
   private store = inject(Store);
   selectedStoreIdSignal = this.store.selectSignal(selectSelectedStoreId);
   selectedExemptionSignal = this.store.selectSignal(selectSelectedExemption);
-
-  spaInfo$: Observable<EligibilityResultDto | null | undefined>;
-
-  constructor() {
-    this.spaInfo$ = this.store.select(selectSPAInfo);
-  }
+  spaInfoSignal = this.store.selectSignal(selectSPAInfo);
 
   onSubmit() {
     const snapshot = this.readInputs();

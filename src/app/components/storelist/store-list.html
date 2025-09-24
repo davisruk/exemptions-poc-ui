@@ -1,8 +1,8 @@
 <mat-nav-list class="brand-sidenav">
   <h3 mat-subheader>Stores</h3>
-  @for (s of (stores$ | async) ?? []; track s) {
+  @for (s of (storesSignal()) ?? []; track s) {
     <a mat-list-item
-      [class.mdc-list-item--selected]="(selectedId$ | async) === s.id"
+      [class.mdc-list-item--selected]="(selectedIdSignal()) === s.id"
       (click)="choose(s.id)">
       {{s.name}} <span class="muted">({{s.regionName}})</span>
     </a>

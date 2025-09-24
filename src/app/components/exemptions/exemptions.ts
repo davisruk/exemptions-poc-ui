@@ -26,9 +26,10 @@ export class ExemptionsComponent {
   dataSource: MatTableDataSource<ExemptionEntryDto> = new MatTableDataSource<ExemptionEntryDto>([]);
 
   // Need to use a setter on @ViewChild as the data is fetched via effect and service
-  // NgAfterViewInit will be too early as the template uses @if to ensure the data is loaded.
+  // NgAfterViewInit will be too early as the paginator is behind an @if guard that ensures
+  // the data is loaded and will not exist at that point.
   // The setter is called each time angular needs to set the property (each refresh) whereas
-  // AfterViewInit is onlyc called once.  
+  // AfterViewInit is only called once.  
   @ViewChild(MatPaginator) set matPaginator(p: MatPaginator | undefined) {
     if (p) {
       // assign pagination control to the datasource
