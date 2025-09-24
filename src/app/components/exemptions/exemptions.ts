@@ -12,11 +12,13 @@ import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter, map, startWith } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
   selector: 'app-exemptions',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatTableModule, MatPaginatorModule, MatInputModule, MatIconModule, ReactiveFormsModule],
+  imports: [CommonModule, MatCardModule, MatTableModule, MatPaginatorModule, MatInputModule, MatIconModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule],
   templateUrl: "./exemptions.html",
   styleUrl: "./exemptions.scss"
 })

@@ -6,7 +6,8 @@ $theme: appTheme.get();
 html {
   @include mat.theme($theme);
 }
-
+@include mat.all-component-themes($theme);
+/*
 @include mat.toolbar-theme($theme);
 @include mat.button-theme($theme);
 @include mat.list-theme($theme);
@@ -17,7 +18,9 @@ html {
 @include mat.datepicker-theme($theme);
 @include mat.form-field-theme($theme);
 @include mat.icon-theme($theme);
-
+@include mat.form-field-theme($theme);
+@include mat.paginator-theme($theme);
+*/
 /* now override just toolbar tokens */
 .brand-toolbar {
   @include mat.toolbar-overrides((
