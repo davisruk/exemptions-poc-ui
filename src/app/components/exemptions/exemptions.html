@@ -8,6 +8,15 @@
                 <mat-card-subtitle>
                 Store ID: {{ed.storeId}} | Region ID: {{ed.regionId}}
                 </mat-card-subtitle>
+                <mat-form-field>
+                    <mat-label>Find Exemption</mat-label>
+                    <input matInput [formControl]="queryInput">
+                    @if (scSignal()){
+                        <button matSuffix matIconButton aria-label="Clear" (click)="onClearQuery()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    }
+                </mat-form-field>
             </mat-card-header>
             <mat-card-content>
                 @if (etdcSignal(); as etdc){

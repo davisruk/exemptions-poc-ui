@@ -1,6 +1,6 @@
 import { createReducer, on } from '@ngrx/store';
 import * as AppActions from './app.actions';
-import { StoreDto, ExemptionDto, SPAQuery, EligibilityResultDto, ExemptionTableDataControl } from './models';
+import { StoreDto, ExemptionDto, SPAQuery, EligibilityResultDto, ExemptionTableDataControl, ExemptionEntryDto } from './models';
 
 export interface AppState {
   stores: StoreDto[];
@@ -38,13 +38,12 @@ export const appReducer = createReducer(
     ...s,
     stores,
     loading: false,
-    // auto-select first store if none selected yet
     selectedStoreId: s.selectedStoreId ?? (stores.length ? stores[0].id : null)
   })),
   on(AppActions.loadStoresFailure, (s, { error }) => ({ ...s, loading: false, error })),
 
   on(AppActions.selectStore, (s, { storeId }) => ({
-    ...s, selectedStoreId: storeId, selectedExemptionId: null, exemptions: null, spaInfo: null, loading: true, error: null
+    ...s, selectedStoreId: storeId, selectedExemptionId: null, exemptions: null, spaInfo: null, loading: true, error: null, exemptionTableData: emptyExemptionTableData
   })),
 
   on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
@@ -57,9 +56,27 @@ export const appReducer = createReducer(
   on(AppActions.selectExemption, (s, { exemptionId }) => ({
     ...s, selectedExemptionId: exemptionId, loading: false, error: null
   })),
-
+  on(AppActions.queryExemptions, (s, { query }) => ({
+    ...s,
+    exemptionTableData: {
+      ...s.exemptionTableData,
+      searchCriteria: query,
+      currentExemptionList: queryTableData(query, s.exemptions?.exemptions ?? []),
+    }
+  })),
+  on(AppActions.clearExemptionsQuery, (s) => ({
+    ...s,
+    exemptionTableData: {
+      ...s.exemptionTableData,
+      searchCriteria: '',
+      currentExemptionList: s.exemptions?.exemptions ?? [],
+    }
+  })),
   on(AppActions.querySPAEligibility, (s, { query }) => ({ ...s, spaQuery: query, loading: true, error: null })),
   on(AppActions.querySPAEligibilitySuccess, (s, { data }) => ({ ...s, spaInfo: data, loading: false })),
   on(AppActions.querySPAEligibilityFailure, (s, { error }) => ({ ...s, loading: false, error })),
-
 );
+
+function queryTableData (query: string, dataset: ExemptionEntryDto[]): ExemptionEntryDto[] {
+  return query === '' ? dataset : dataset.filter((v) => v.code.toLowerCase().includes(query) || v.name.toLowerCase().includes(query));
+}
