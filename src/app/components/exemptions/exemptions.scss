@@ -9,3 +9,7 @@ mat-card-title small { font-weight: normal; opacity: 0.75; }
 .demo-row-is-clicked {
   font-weight: bold;
 }
+
+mat-card-header {
+  gap: 20px; /* or 12px if you want a bit more */
+}

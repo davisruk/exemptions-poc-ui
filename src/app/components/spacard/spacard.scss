@@ -2,3 +2,25 @@
 @use '../../../styles/app-theme' as appTheme;
 
 $theme: appTheme.get();
+
+/* Make the card fit its content instead of spanning the whole content area */
+:host {
+  display: block;
+}
+
+/* Let the card size to its content so the input doesn't stretch across the page */
+mat-card {
+  display: inline-block;   /* shrink-wrap to content */
+  padding: 16px;           /* keep Material spacing */
+  max-width: 720px;        /* optional: cap width if content grows */
+}
+
+/* Override Material’s default 100% width for fields in this component */
+mat-form-field {
+  width: auto;             /* stop full-width stretching */
+  min-width: 260px;        /* sensible minimum so it doesn’t get tiny */
+  margin-right: 12px;      /* space before the Submit button */
+}
+
+/* Optional: make long labels wrap nicely if you add more fields later */
+mat-label { white-space: nowrap; }
