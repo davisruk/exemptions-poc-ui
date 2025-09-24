@@ -48,9 +48,15 @@ export class ExemptionsComponent {
     // repost the dataset to the datasource each time the store changes
     effect(()=> this.dataSource.data = this.etlSignal());
 
+    // update input control if the store changes - FormControl does not
+    // allow 2 way binding - some actions will change the query string
+    // held in the store e.g selecting a new store. these need to be
+    // reflected in the control
     effect(() => {
       const text = this.scSignal() ?? '';
       if (this.queryInput.value !== text) {
+        // don't emit event - otherwise the valueChanges event
+        // may fire and cause a circular relationship
         this.queryInput.setValue(text, { emitEvent: false });
       }
     });
@@ -77,6 +83,5 @@ export class ExemptionsComponent {
 
   onClearQuery() {
     this.store.dispatch(clearExemptionsQuery());
-    //this.queryInput.setValue('');
   }
 }
