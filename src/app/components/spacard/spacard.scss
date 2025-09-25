@@ -12,7 +12,7 @@ $theme: appTheme.get();
 mat-card {
   display: inline-block;   /* shrink-wrap to content */
   padding: 16px;           /* keep Material spacing */
-  max-width: 720px;        /* optional: cap width if content grows */
+  max-width: 980px;        /* optional: cap width if content grows */
 }
 
 /* Override Material’s default 100% width for fields in this component */
