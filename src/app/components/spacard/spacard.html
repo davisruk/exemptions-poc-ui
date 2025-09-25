@@ -2,6 +2,7 @@
   <mat-card-header>
     <mat-card-subtitle>Patient Details</mat-card-subtitle>
   </mat-card-header>
+
   <mat-form-field>
     <mat-label>Date of Birth</mat-label>
     <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl">
@@ -22,7 +23,13 @@
       </button>
     }
   </mat-form-field>
-  
+
+  <mat-button-toggle-group name="sex" aria-label="Sex" [formControl]="sexCtrl">
+    <mat-button-toggle value="M">Male</mat-button-toggle>
+    <mat-button-toggle value="F">Female</mat-button-toggle>
+    <mat-button-toggle value="ANY">Any</mat-button-toggle>
+  </mat-button-toggle-group>
+    
   <button [disabled]="isDisabled()"
     disabledInteractive
     matTooltip="Select exemption and date of birth"

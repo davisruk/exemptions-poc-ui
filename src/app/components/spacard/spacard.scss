@@ -22,5 +22,9 @@ mat-form-field {
   margin-right: 12px;      /* space before the Submit button */
 }
 
+mat-button-toggle-group {
+  margin-right: 12px
+}
+
 /* Optional: make long labels wrap nicely if you add more fields later */
 mat-label { white-space: nowrap; }

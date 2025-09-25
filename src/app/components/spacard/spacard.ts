@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip'
+import { MatButtonToggleModule } from '@angular/material/button-toggle'
 import { Store } from '@ngrx/store';
 import { querySPAEligibility } from '../../state/app.actions';
 import { selectSelectedExemption, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
@@ -27,6 +28,7 @@ import { ExemptionEntryDto, SPAQuery } from '../../state/models';
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,
+    MatButtonToggleModule,
     ReactiveFormsModule],
   providers: [provideNativeDateAdapter(),{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }],
   templateUrl: './spacard.html',
@@ -37,6 +39,8 @@ export class SPACard {
   dobCtrl = new FormControl<Date | null>(null);
   textCtrl = new FormControl<string>('', { nonNullable: true });
   asOfCtrl = new FormControl<Date | null>(new Date());
+  sexCtrl = new FormControl('M');
+
   private store = inject(Store);
   selectedStoreIdSignal = this.store.selectSignal(selectSelectedStoreId);
   selectedExemptionSignal = this.store.selectSignal(selectSelectedExemption);
@@ -47,9 +51,9 @@ export class SPACard {
   
     if (!snapshot) return;
 
-    const {exemption, storeId, dob, asOf} = snapshot;
+    const {exemption, storeId, dob, asOf, sex} = snapshot;
     const params : SPAQuery = {
-      storeId: storeId, exemptionCode: exemption.code, dob: dob, asOf: asOf 
+      storeId: storeId, exemptionCode: exemption.code, dob: dob, asOf: asOf, sex: sex 
     }
 
     this.store.dispatch(querySPAEligibility({query: params}) )
@@ -62,14 +66,16 @@ export class SPACard {
   // take a snapshot of values required to test if button is disabled
   // button still receives events as disabledInteractive is set
   // so need to test in onSubmit and isDisabled
-  private readInputs(): | {exemption: ExemptionEntryDto; storeId: number; dob: Date; asOf: Date} | null {
+  private readInputs(): | {exemption: ExemptionEntryDto; storeId: number; dob: Date; asOf: Date; sex: string} | null {
     const exemption = this.selectedExemptionSignal();
     var storeId = this.selectedStoreIdSignal();
     var dob = this.dobCtrl.value; // Date | null
     var asOf = this.asOfCtrl.value; // Date | null
+    var sex = this.sexCtrl.value;
     if ((exemption == null || dob == null || storeId == null)) return null;
     if (asOf == null) asOf = new Date(); // default to today
-    return { exemption, storeId, dob, asOf };
+    if (sex == null) sex = "ANY";
+    return { exemption, storeId, dob, asOf, sex };
   }
   
   private startOfDay(d:Date): number {
