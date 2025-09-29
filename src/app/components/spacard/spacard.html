@@ -10,7 +10,7 @@
       <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
       @if (dobCtrl.hasError('matDatepickerParse')){
-        <mat-error>{{dateMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
+        <mat-error>{{dobMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
       }
       @if (dobCtrl.value) {
         <button matSuffix matIconButton type="button" (click)="clearDob()" aria-label="Clear Date of Birth">
@@ -21,9 +21,12 @@
 
     <mat-form-field>
       <mat-label>As Of</mat-label>
-      <input matInput [matDatepicker]="asOfPicker" [formControl]="asOfCtrl">
+      <input matInput [matDatepicker]="asOfPicker" [formControl]="asOfCtrl" (input)="onAsOfTyping($event)">
       <mat-datepicker-toggle matIconPrefix [for]="asOfPicker"></mat-datepicker-toggle>
       <mat-datepicker #asOfPicker></mat-datepicker>
+      @if (asOfCtrl.hasError('matDatepickerParse')){
+        <mat-error>{{asOfMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
+      }
       @if (!isToday()) {
         <button matSuffix matIconButton type="button" (click)="setToday()" aria-label="Set to today" matTooltip="Use today's date">
           <mat-icon>close</mat-icon>

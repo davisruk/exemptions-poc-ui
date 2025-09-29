@@ -45,9 +45,13 @@ export class SPACard {
   dobCtrl = new FormControl<Date | null>(null, {
     updateOn: 'change',
   });
-  dateMsg = '';
+  dobMsg = '';
+  
   textCtrl = new FormControl<string>('', { nonNullable: true });
-  asOfCtrl = new FormControl<Date | null>(new Date());
+  asOfCtrl = new FormControl<Date | null>(new Date(), {
+    updateOn: 'change',
+  });
+  asOfMsg = '';
   sexCtrl = new FormControl('M');
   alwaysShowInvalid = new AlwaysShowInvalid();
   
@@ -72,7 +76,13 @@ export class SPACard {
   onDobTyping(ev: Event){
     const raw = (ev.target as HTMLInputElement).value;
     const res = parseGbDate(raw);
-    this.dateMsg = res.state === 'invalid' ? res.message : '';
+    this.dobMsg = res.state === 'invalid' ? res.message : '';
+  }
+
+  onAsOfTyping(ev: Event){
+    const raw = (ev.target as HTMLInputElement).value;
+    const res = parseGbDate(raw);
+    this.asOfMsg = res.state === 'invalid' ? res.message : '';
   }
 
   isDisabled(): boolean {
