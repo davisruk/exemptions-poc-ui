@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DATE_LOCALE, provideNativeDateAdapter} from '@angular/material/core';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DateAdapter, ErrorStateMatcher, MAT_DATE_FORMATS, MAT_DATE_LOCALE, provideNativeDateAdapter} from '@angular/material/core';
+import { FormControl, FormGroupDirective, FormsModule, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -14,6 +14,8 @@ import { Store } from '@ngrx/store';
 import { querySPAEligibility } from '../../state/app.actions';
 import { selectSelectedExemption, selectSelectedStoreId, selectSPAInfo } from '../../state/app.selectors';
 import { ExemptionEntryDto, SPAQuery } from '../../state/models';
+import { GB_DATE_FORMATS, GBNativeDateAdapter } from '../../utils/GbNativeDateAdapter';
+import { parseGbDate } from '../../utils/gb-date-parse';
 
 
 @Component({
@@ -30,17 +32,25 @@ import { ExemptionEntryDto, SPAQuery } from '../../state/models';
     MatTooltipModule,
     MatButtonToggleModule,
     ReactiveFormsModule],
-  providers: [provideNativeDateAdapter(),{ provide: MAT_DATE_LOCALE, useValue: 'en-GB',  }],
+  providers: [
+    { provide: DateAdapter, useClass: GBNativeDateAdapter, deps: [MAT_DATE_LOCALE] },
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
+    { provide: MAT_DATE_FORMATS, useValue: GB_DATE_FORMATS },
+  ],
   templateUrl: './spacard.html',
   styleUrl: './spacard.scss'
 })
 export class SPACard {
   
-  dobCtrl = new FormControl<Date | null>(null);
+  dobCtrl = new FormControl<Date | null>(null, {
+    updateOn: 'change',
+  });
+  dateMsg = '';
   textCtrl = new FormControl<string>('', { nonNullable: true });
   asOfCtrl = new FormControl<Date | null>(new Date());
   sexCtrl = new FormControl('M');
-
+  alwaysShowInvalid = new AlwaysShowInvalid();
+  
   private store = inject(Store);
   selectedStoreIdSignal = this.store.selectSignal(selectSelectedStoreId);
   selectedExemptionSignal = this.store.selectSignal(selectSelectedExemption);
@@ -57,6 +67,12 @@ export class SPACard {
     }
 
     this.store.dispatch(querySPAEligibility({query: params}) )
+  }
+
+  onDobTyping(ev: Event){
+    const raw = (ev.target as HTMLInputElement).value;
+    const res = parseGbDate(raw);
+    this.dateMsg = res.state === 'invalid' ? res.message : '';
   }
 
   isDisabled(): boolean {
@@ -91,4 +107,20 @@ export class SPACard {
     const today = new Date();
     this.asOfCtrl.setValue(today);
   }
+
+  clearDob() {
+    const v = this.dobCtrl.value as Date | null;
+    if (!v) return;
+    
+    this.dobCtrl.setValue(null);
+  }
+  
 }
+
+export class AlwaysShowInvalid implements ErrorStateMatcher {
+  isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null) {
+    return !!(control && control.invalid);
+  }
+}
+
+

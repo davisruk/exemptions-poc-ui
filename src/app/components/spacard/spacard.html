@@ -4,11 +4,19 @@
   </mat-card-header>
 
   <mat-card-content class="form-col">
-    <mat-form-field>
+    <mat-form-field >
       <mat-label>Date of Birth</mat-label>
-      <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl">
+      <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl" (input)="onDobTyping($event)">
       <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
+      @if (dobCtrl.hasError('matDatepickerParse')){
+        <mat-error>{{dateMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
+      }
+      @if (dobCtrl.value) {
+        <button matSuffix matIconButton type="button" (click)="clearDob()" aria-label="Clear Date of Birth">
+          <mat-icon>close</mat-icon>
+        </button>
+      }      
     </mat-form-field>
 
     <mat-form-field>
