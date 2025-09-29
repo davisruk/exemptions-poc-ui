@@ -30,7 +30,7 @@ import { ExemptionEntryDto, SPAQuery } from '../../state/models';
     MatTooltipModule,
     MatButtonToggleModule,
     ReactiveFormsModule],
-  providers: [provideNativeDateAdapter(),{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }],
+  providers: [provideNativeDateAdapter(),{ provide: MAT_DATE_LOCALE, useValue: 'en-GB',  }],
   templateUrl: './spacard.html',
   styleUrl: './spacard.scss'
 })
@@ -66,15 +66,13 @@ export class SPACard {
   // take a snapshot of values required to test if button is disabled
   // button still receives events as disabledInteractive is set
   // so need to test in onSubmit and isDisabled
-  private readInputs(): | {exemption: ExemptionEntryDto; storeId: number; dob: Date; asOf: Date; sex: string} | null {
+  private readInputs(): | {exemption: ExemptionEntryDto; storeId: number; dob: Date; asOf?: Date | null; sex?: string | null} | null {
     const exemption = this.selectedExemptionSignal();
     var storeId = this.selectedStoreIdSignal();
     var dob = this.dobCtrl.value; // Date | null
     var asOf = this.asOfCtrl.value; // Date | null
     var sex = this.sexCtrl.value;
     if ((exemption == null || dob == null || storeId == null)) return null;
-    if (asOf == null) asOf = new Date(); // default to today
-    if (sex == null) sex = "ANY";
     return { exemption, storeId, dob, asOf, sex };
   }
   

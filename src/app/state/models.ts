@@ -31,8 +31,8 @@ export interface SPAQuery {
   storeId: number;
   exemptionCode: string;
   dob: Date | string;
-  sex?: string;
-  asOf?: Date | string;
+  sex?: string | null;
+  asOf?: Date | string | null;
 }
 
 export interface EligibilityResultDto {

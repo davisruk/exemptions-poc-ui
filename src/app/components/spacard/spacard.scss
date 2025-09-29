@@ -10,21 +10,28 @@ $theme: appTheme.get();
 
 /* Let the card size to its content so the input doesn't stretch across the page */
 mat-card {
-  display: inline-block;   /* shrink-wrap to content */
-  padding: 16px;           /* keep Material spacing */
-  max-width: 980px;        /* optional: cap width if content grows */
+  max-width: 480px;
+}
+
+mat-card-content.form-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: start;
+  gap: 12px;
 }
 
 /* Override Material’s default 100% width for fields in this component */
 mat-form-field {
   width: auto;             /* stop full-width stretching */
   min-width: 260px;        /* sensible minimum so it doesn’t get tiny */
-  margin-right: 12px;      /* space before the Submit button */
+  max-width: 420px;      /* space before the Submit button */
 }
 
 mat-button-toggle-group {
-  margin-right: 12px
+  margin-top: 4px
 }
+
+button[mat-raised-button] { margin-top: 4px }
 
 /* Optional: make long labels wrap nicely if you add more fields later */
 mat-label { white-space: nowrap; }

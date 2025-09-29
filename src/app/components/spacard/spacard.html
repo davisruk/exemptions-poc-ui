@@ -3,51 +3,51 @@
     <mat-card-subtitle>Patient Details</mat-card-subtitle>
   </mat-card-header>
 
-  <mat-form-field>
-    <mat-label>Date of Birth</mat-label>
-    <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl">
-    <mat-hint>dd/MM/yyyy</mat-hint>
-    <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-  </mat-form-field>
+  <mat-card-content class="form-col">
+    <mat-form-field>
+      <mat-label>Date of Birth</mat-label>
+      <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl">
+      <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>As Of</mat-label>
-    <input matInput [matDatepicker]="asOfPicker" [formControl]="asOfCtrl">
-    <mat-hint>dd/MM/yyyy</mat-hint>
-    <mat-datepicker-toggle matIconPrefix [for]="asOfPicker"></mat-datepicker-toggle>
-    <mat-datepicker #asOfPicker></mat-datepicker>
-    @if (!isToday()) {
-      <button matSuffix matIconButton type="button" (click)="setToday()" aria-label="Set to today" matTooltip="Use today's date">
-        <mat-icon>close</mat-icon>
-      </button>
-    }
-  </mat-form-field>
+    <mat-form-field>
+      <mat-label>As Of</mat-label>
+      <input matInput [matDatepicker]="asOfPicker" [formControl]="asOfCtrl">
+      <mat-datepicker-toggle matIconPrefix [for]="asOfPicker"></mat-datepicker-toggle>
+      <mat-datepicker #asOfPicker></mat-datepicker>
+      @if (!isToday()) {
+        <button matSuffix matIconButton type="button" (click)="setToday()" aria-label="Set to today" matTooltip="Use today's date">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
 
-  <mat-button-toggle-group name="sex" aria-label="Sex" [formControl]="sexCtrl">
-    <mat-button-toggle value="M">Male</mat-button-toggle>
-    <mat-button-toggle value="F">Female</mat-button-toggle>
-    <mat-button-toggle value="ANY">Any</mat-button-toggle>
-  </mat-button-toggle-group>
+    <mat-button-toggle-group name="sex" aria-label="Sex" [formControl]="sexCtrl">
+      <mat-button-toggle value="M">Male</mat-button-toggle>
+      <mat-button-toggle value="F">Female</mat-button-toggle>
+    </mat-button-toggle-group>
+      
+    <button [disabled]="isDisabled()"
+      disabledInteractive
+      matTooltip="Select exemption and date of birth"
+      mat-raised-button
+      type="button"
+      (click)="onSubmit()">
+        Submit
+    </button>
     
-  <button [disabled]="isDisabled()"
-    disabledInteractive
-    matTooltip="Select exemption and date of birth"
-    mat-raised-button
-    type="button"
-    (click)="onSubmit()">
-      Submit
-  </button>
-  
-  @if (spaInfoSignal(); as spaInfo){
-    <mat-card-footer>
-      <mat-card-subtitle>
-        Eligible: {{ spaInfo.eligible === true ? 'true' : (spaInfo.eligible === false ? 'false' : '—') }} |
-        Qualifying Rule: {{spaInfo.reason}} |
-        SPA Eligible Date: {{spaInfo.spaDate}}
-      </mat-card-subtitle>
-    </mat-card-footer>
-  }
+    @if (spaInfoSignal(); as spaInfo){
+      <mat-card-footer>
+        <mat-card-subtitle>
+          <p>Eligible: {{ spaInfo.eligible === true ? 'true' : (spaInfo.eligible === false ? 'false' : '—') }} </p>
+          <p>Qualifying Rule: {{spaInfo.reason}}</p>
+          <p>SPA Eligible Date: {{spaInfo.spaDate}}</p>
+        </mat-card-subtitle>
+      </mat-card-footer>
+    }
+    
+  </mat-card-content>
 </mat-card>
 
 

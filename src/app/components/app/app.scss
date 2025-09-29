@@ -1,8 +1,26 @@
 .layout { height: calc(100vh - 64px); } /* minus toolbar height */
 .sidenav { width: 280px; border-right: 1px solid rgba(0,0,0,0.06); }
+
 .content {
     padding: 16px;
+}
+
+.content > mat-progress-bar {
+    display:block;
+    grid-column:1 / -1;
+    margin-bottom: 8px;
+}
+
+.main-grid {
     display: grid;
-    align-content: start;
-    row-gap: 12px;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+    }
 }
