@@ -16,6 +16,7 @@ import { selectSelectedExemption, selectSelectedStoreId, selectSPAInfo } from '.
 import { ExemptionEntryDto, SPAQuery } from '../../state/models';
 import { GB_DATE_FORMATS, GBNativeDateAdapter } from '../../utils/GbNativeDateAdapter';
 import { parseGbDate } from '../../utils/gb-date-parse';
+import { GBDateInputComponent } from "../gbdatepicker/gb-date-picker";
 
 
 @Component({
@@ -31,7 +32,9 @@ import { parseGbDate } from '../../utils/gb-date-parse';
     MatIconModule,
     MatTooltipModule,
     MatButtonToggleModule,
-    ReactiveFormsModule],
+    ReactiveFormsModule,
+    GBDateInputComponent
+],
   providers: [
     { provide: DateAdapter, useClass: GBNativeDateAdapter, deps: [MAT_DATE_LOCALE] },
     { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
@@ -113,16 +116,12 @@ export class SPACard {
     return this.startOfDay(v) === this.startOfDay(today);
   }
 
-  setToday() {
-    const today = new Date();
-    this.asOfCtrl.setValue(today);
+  setToday(_: Date|null): Date | null {
+    return new Date();
   }
 
-  clearDob() {
-    const v = this.dobCtrl.value as Date | null;
-    if (!v) return;
-    
-    this.dobCtrl.setValue(null);
+  clearDob(_: Date|null): Date | null {
+    return null;
   }
   
 }

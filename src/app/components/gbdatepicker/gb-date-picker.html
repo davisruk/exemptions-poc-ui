@@ -1,0 +1,46 @@
+<mat-form-field>
+  <mat-label>{{ label }}</mat-label>
+
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [placeholder]="placeholder"
+    [formControl]="inner"
+    [min]="min"
+    [max]="max"
+    (input)="onRawInput($event)"/>
+
+  <!-- Prefix: the standard datepicker toggle button -->
+  <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+
+  <!-- Suffix: clear current value -->
+  @if (showButton && buttonValueFactory) {
+    <button
+      matSuffix
+      matIconButton
+      type="button"
+      [matTooltip]="buttonTooltip || ''"
+      [attr.aria-label]="buttonAriaLabel || 'Set date'"
+      (click)="onButtonClick()">
+      <mat-icon>{{ buttonIcon }}</mat-icon>
+    </button>
+  }
+
+  <!-- Error for parse (matDatepickerParse) or min/max/etc forwarded from inner -->
+    @if (inner.hasError('matDatepickerParse')) {
+        <mat-error>
+            {{ errorMsg || 'Please enter a valid date in DD/MM/YYYY.' }}
+        </mat-error>
+    }
+    @if (inner.hasError('matDatepickerMin')){
+        <mat-error>
+            Date is earlier than the allowed minimum.
+        </mat-error>
+    }
+    @if (inner.hasError('matDatepickerMax')){
+        <mat-error>
+            Date is later than the allowed maximum.
+        </mat-error>
+    }
+</mat-form-field>

@@ -4,35 +4,23 @@
   </mat-card-header>
 
   <mat-card-content class="form-col">
-    <mat-form-field >
-      <mat-label>Date of Birth</mat-label>
-      <input matInput [matDatepicker]="picker"  [formControl]="dobCtrl" (input)="onDobTyping($event)">
-      <mat-datepicker-toggle matIconPrefix [for]="picker"></mat-datepicker-toggle>
-      <mat-datepicker #picker></mat-datepicker>
-      @if (dobCtrl.hasError('matDatepickerParse')){
-        <mat-error>{{dobMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
-      }
-      @if (dobCtrl.value) {
-        <button matSuffix matIconButton type="button" (click)="clearDob()" aria-label="Clear Date of Birth">
-          <mat-icon>close</mat-icon>
-        </button>
-      }      
-    </mat-form-field>
+    <app-gb-date-picker
+      label="Date of Birth"
+      [formControl]="dobCtrl"
+      [showButton]="dobCtrl.value != null"
+      [buttonAriaLabel]="'Clear'"
+      [buttonTooltip]="'Clear DoB'"
+      [buttonValueFactory]="clearDob">     
+    </app-gb-date-picker>
 
-    <mat-form-field>
-      <mat-label>As Of</mat-label>
-      <input matInput [matDatepicker]="asOfPicker" [formControl]="asOfCtrl" (input)="onAsOfTyping($event)">
-      <mat-datepicker-toggle matIconPrefix [for]="asOfPicker"></mat-datepicker-toggle>
-      <mat-datepicker #asOfPicker></mat-datepicker>
-      @if (asOfCtrl.hasError('matDatepickerParse')){
-        <mat-error>{{asOfMsg || 'Please enter a valid date in DD/MM/YYYY.'}}</mat-error>
-      }
-      @if (!isToday()) {
-        <button matSuffix matIconButton type="button" (click)="setToday()" aria-label="Set to today" matTooltip="Use today's date">
-          <mat-icon>close</mat-icon>
-        </button>
-      }
-    </mat-form-field>
+    <app-gb-date-picker
+      label="Date of Birth"
+      [formControl]="asOfCtrl"
+      [showButton]="!isToday()"
+      [buttonAriaLabel]="'Set to Today'"
+      [buttonTooltip]="'Set to Today'"
+      [buttonValueFactory]="setToday">     
+    </app-gb-date-picker>
 
     <mat-button-toggle-group name="sex" aria-label="Sex" [formControl]="sexCtrl">
       <mat-button-toggle value="M">Male</mat-button-toggle>
