@@ -4,23 +4,23 @@
   </mat-card-header>
 
   <mat-card-content class="form-col">
-    <app-gb-date-picker
+    <gb-date-picker
       label="Date of Birth"
       [formControl]="dobCtrl"
       [showButton]="dobCtrl.value != null"
       [buttonAriaLabel]="'Clear'"
       [buttonTooltip]="'Clear DoB'"
       [buttonValueFactory]="clearDob">     
-    </app-gb-date-picker>
+    </gb-date-picker>
 
-    <app-gb-date-picker
+    <gb-date-picker
       label="Date of Birth"
       [formControl]="asOfCtrl"
       [showButton]="!isToday()"
       [buttonAriaLabel]="'Set to Today'"
       [buttonTooltip]="'Set to Today'"
       [buttonValueFactory]="setToday">     
-    </app-gb-date-picker>
+    </gb-date-picker>
 
     <mat-button-toggle-group name="sex" aria-label="Sex" [formControl]="sexCtrl">
       <mat-button-toggle value="M">Male</mat-button-toggle>

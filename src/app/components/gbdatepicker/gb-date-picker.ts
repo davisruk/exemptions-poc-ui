@@ -10,7 +10,7 @@ import { Subscription } from "rxjs";
 import { parseGbDate } from "../../utils/gb-date-parse";
 
 @Component({
-    selector: 'app-gb-date-picker',
+    selector: 'gb-date-picker',
     standalone: true,
     imports: [
         CommonModule,
