@@ -12,6 +12,7 @@ export const loadExemptionsFailure = createAction('[Exemptions] Load Exemptions 
 export const selectExemption = createAction ('[Exemptions] Select Exemption', props<{ exemptionId: number }>());
 export const queryExemptions = createAction ('[Exemptions] Query Exemptions', props<{ query: string }>());
 export const clearExemptionsQuery = createAction ('[Exemptions] Clear Exemptions Query');
+export const pageChange = createAction ('[Exemptions] Page Change Event', props<{pageSize: number}>());
 
 export const querySPAEligibility = createAction('[SPA] Query SPA Eligibility', props<{query: SPAQuery}>());
 export const querySPAEligibilitySuccess = createAction('[SPA] Query SPA Eligibility Success', props<{data: EligibilityResultDto}>());

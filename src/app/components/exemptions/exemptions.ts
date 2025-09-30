@@ -3,11 +3,11 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Store } from '@ngrx/store';
 import { ExemptionEntryDto } from '../../state/models';
 import { selectCurrentExemptionList, selectExemptions, selectExemptionTableData, selectSearchCriteria, selectSelectedExemptionId } from '../../state/app.selectors';
-import { clearExemptionsQuery, queryExemptions, selectExemption } from '../../state/app.actions';
+import { clearExemptionsQuery, pageChange, queryExemptions, selectExemption } from '../../state/app.actions';
 import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -85,5 +85,10 @@ export class ExemptionsComponent {
 
   onClearQuery() {
     this.store.dispatch(clearExemptionsQuery());
+  }
+
+  pageChange(evt: PageEvent): void{
+    if (evt.pageSize != this.etdcSignal().pageSize)
+      this.store.dispatch(pageChange({pageSize: evt.pageSize}));
   }
 }

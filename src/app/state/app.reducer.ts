@@ -17,8 +17,10 @@ export interface AppState {
 const emptyExemptionTableData: ExemptionTableDataControl = {
   searchCriteria: "",
   pageSizeOptions: [3,5,10,15,20],
+  pageSize: 5,
   currentExemptionList: []
 }
+
 const initialState: AppState = {
   stores: [],
   selectedStoreId: null,
@@ -43,7 +45,12 @@ export const appReducer = createReducer(
   on(AppActions.loadStoresFailure, (s, { error }) => ({ ...s, loading: false, error })),
 
   on(AppActions.selectStore, (s, { storeId }) => ({
-    ...s, selectedStoreId: storeId, selectedExemptionId: null, exemptions: null, spaInfo: null, loading: true, error: null, exemptionTableData: emptyExemptionTableData
+    ...s, selectedStoreId: storeId, selectedExemptionId: null, exemptions: null, spaInfo: null, loading: true, error: null,
+    exemptionTableData: {
+      ...s.exemptionTableData,
+      searchCriteria: emptyExemptionTableData.searchCriteria,
+      currentExemptionList: emptyExemptionTableData.currentExemptionList
+    }
   })),
 
   on(AppActions.loadExemptions, (s) => ({ ...s, loading: true, error: null })),
@@ -71,6 +78,13 @@ export const appReducer = createReducer(
       searchCriteria: '',
       currentExemptionList: s.exemptions?.exemptions ?? [],
     }
+  })),
+  on(AppActions.pageChange, (s, { pageSize }) => ({
+    ...s,
+    exemptionTableData: {
+      ...s.exemptionTableData,
+      pageSize: pageSize
+    }      
   })),
   on(AppActions.querySPAEligibility, (s, { query }) => ({ ...s, spaQuery: query, loading: true, error: null })),
   on(AppActions.querySPAEligibilitySuccess, (s, { data }) => ({ ...s, spaInfo: data, loading: false })),

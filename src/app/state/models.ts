@@ -23,6 +23,7 @@ export interface ExemptionDto {
 export interface ExemptionTableDataControl {
   searchCriteria: string;
   pageSizeOptions: number[];
+  pageSize: number;
   // partial set of exemptions based on search criteria
   currentExemptionList: ExemptionEntryDto[] 
 }

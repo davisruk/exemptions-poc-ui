@@ -34,7 +34,7 @@
                             (click)="onSelect(row)"
                             [class.demo-row-is-clicked]="isSelected(row)"></tr>
                     </table>
-                    <mat-paginator [pageSizeOptions]="etdc.pageSizeOptions" #exemptionPaginator></mat-paginator>
+                    <mat-paginator [pageSize]="etdc.pageSize" [pageSizeOptions]="etdc.pageSizeOptions" (page)="pageChange($event)"></mat-paginator>
                 }
             </mat-card-content>
         </mat-card>
